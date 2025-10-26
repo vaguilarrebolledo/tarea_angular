@@ -1,0 +1,24 @@
+/* src/app/app.component.css */
+
+/*
+  :host se refiere al propio componente <app-root>.
+  Lo usamos para definir el contenedor principal de la aplicación.
+*/
+:host {
+  display: block;
+  max-width: 1200px; /* Ancho máximo de la app */
+  margin: 0 auto;      /* Centra la app en la página */
+  padding: 2rem;      /* Espaciado interno */
+}
+
+/* Estilizamos el título que definimos en 
+  app.component.html
+*/
+.app-title {
+  text-align: center;
+  color: var(--color-primario); /* ¡Usa el naranja de Dragon Ball! */
+  margin-bottom: 2.5rem;
+  font-weight: 800;
+  /* (Opcional) Una sombra de texto sutil */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}

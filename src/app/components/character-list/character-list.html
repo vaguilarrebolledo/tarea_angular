@@ -1,0 +1,25 @@
+<div class="character-list-container" *ngIf="!isLoading; else loading">
+  <div class="character-list-panel">
+    <h2>Personajes de Dragon Ball Z</h2>
+    <p>(Haz clic en un nombre para ver detalles)</p>
+    <ul class="character-list-ul">
+      <li *ngFor="let char of characters"
+          (click)="onSelectCharacter(char)"
+          [class.selected]="char.id === selectedCharacterId">
+        {{ char.name }}
+      </li>
+    </ul>
+  </div>
+  <div class="character-detail-panel">
+    <app-character-detail 
+      *ngIf="selectedCharacterId"
+      [characterId]="selectedCharacterId"
+      (onDelete)="handleDelete($event)"
+      (onNameUpdate)="handleNameUpdate($event)">
+    </app-character-detail>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p *ngIf="isLoading">Cargando personajes...</p>
+</ng-template>

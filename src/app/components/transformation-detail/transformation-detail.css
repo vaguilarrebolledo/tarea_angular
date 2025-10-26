@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+/* Queremos que la tarjeta de transformación sea un poco diferente
+  para que se distinga de la del personaje.
+*/
+.transformation-card {
+  /* Usamos var() para tomar el color de la variable 
+    y añadirle transparencia (canal alfa).
+  */
+  background-color: hsla(
+    203, /* Tono del --color-secundario (azul) */
+    92%, /* Saturación */
+    53%, /* Luminosidad */
+    0.05 /* 5% de opacidad */
+  );
+  border: 2px dashed var(--color-secundario); /* Borde azul discontinuo */
+  text-align: center;
+}
+
+.transformation-card img {
+  max-width: 200px;
+  margin: 0 auto 1rem;
+  border-radius: 8px;
+}
+
+/* Estado de carga de este componente */
+.loading-transformation {
+  text-align: center;
+  padding: 2rem;
+  font-style: italic;
+  color: var(--color-secundario); /* Azul */
+}

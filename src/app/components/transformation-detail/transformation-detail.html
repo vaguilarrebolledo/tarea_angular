@@ -1,0 +1,10 @@
+<div *ngIf="isLoading" class="loading-transformation">
+  <p>Cargando transformación...</p>
+</div>
+
+<div *ngIf="!isLoading && transformation" class="transformation-card card-base">
+  <h4>{{ transformation.name }}</h4>
+  
+  <img [src]="transformation.image" [alt]="transformation.name">
+  <p><strong>Ki:</strong> {{ transformation.ki }}</p>
+</div>

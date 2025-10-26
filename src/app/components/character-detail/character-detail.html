@@ -1,0 +1,39 @@
+<div *ngIf="isLoading" class="loading-detail">
+  <p>Cargando detalles del personaje...</p>
+</div>
+
+<div *ngIf="!isLoading && character" class="character-card card-base">
+  
+  <!-- <h3>{{ character.name }}</h3>
+  <img [src]="character.image" [alt]="character.name">
+  <p><strong>Raza:</strong> {{ character.race }}</p>
+  <p><strong>Ki:</strong> {{ character.ki }}</p> -->
+
+  <div class="form-group">
+    <label for="char-name">Nombre:</label>
+    <input id="char-name" 
+           [(ngModel)]="character.name" 
+           (blur)="notifyNameChange()"
+           class="name-input">
+  </div>
+  <img [src]="character.image" [alt]="character.name">
+
+  <div class="transformations">
+    <h4>Transformaciones:</h4>
+    <p *ngIf="character.transformations.length === 0">
+      No tiene transformaciones conocidas.
+    </p>
+    
+    <ul *ngIf="character.transformations.length > 0">
+      <li *ngFor="let trans of character.transformations" 
+          (click)="onSelectTransformation(trans)"
+          class="transformation-item">
+        {{ trans.name }}
+      </li>
+    </ul>
+  </div>
+  <button (click)="onDeleteClick()">Eliminar</button>
+  <app-transformation-detail 
+    [transformationId]="selectedTransformationId">
+  </app-transformation-detail>
+</div>
